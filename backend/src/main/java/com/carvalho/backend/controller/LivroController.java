@@ -1,0 +1,26 @@
+package com.carvalho.backend.controller;
+
+import com.carvalho.backend.dto.LivroRequestDTO;
+import com.carvalho.backend.model.Livro;
+import com.carvalho.backend.service.LivroService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/livros")
+public class LivroController {
+
+    private final LivroService livroService;
+
+    public LivroController(LivroService livroService) {
+        this.livroService = livroService;
+    }
+
+    @PostMapping
+    public ResponseEntity<Livro> criar(@RequestBody @Valid LivroRequestDTO dados) {
+        Livro livroSalvo = livroService.cadastrarLivro(dados);
+        return ResponseEntity.status(HttpStatus.CREATED).body(livroSalvo);
+    }
+}
