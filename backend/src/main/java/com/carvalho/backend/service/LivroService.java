@@ -5,6 +5,7 @@ import com.carvalho.backend.model.Livro;
 import com.carvalho.backend.repository.LivroRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.carvalho.backend.exception.EntidadeDuplicadaException;
 
 @Service
 public class LivroService {
@@ -18,7 +19,7 @@ public class LivroService {
     @Transactional
     public Livro cadastrarLivro(LivroRequestDTO dto) {
         if (livroRepository.existsByIsbn(dto.isbn())) {
-            throw new IllegalArgumentException("Já existe um livro cadastrado com este ISBN.");
+            throw new EntidadeDuplicadaException("Já existe um livro cadastrado com o ISBN " + dto.isbn());
         }
 
         Livro novoLivro = new Livro();
@@ -30,4 +31,5 @@ public class LivroService {
 
         return livroRepository.save(novoLivro);
     }
+
 }
