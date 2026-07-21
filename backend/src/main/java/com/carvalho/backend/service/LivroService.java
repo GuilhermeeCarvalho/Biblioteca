@@ -6,6 +6,7 @@ import com.carvalho.backend.repository.LivroRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.carvalho.backend.exception.EntidadeDuplicadaException;
+import java.util.List;
 
 @Service
 public class LivroService {
@@ -30,6 +31,10 @@ public class LivroService {
         novoLivro.setQuantidadeExemplares(dto.quantidadeExemplares());
 
         return livroRepository.save(novoLivro);
+    }
+
+    public List<Livro> listarLivros() {
+        return livroRepository.findAll();
     }
 
 }

@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/livros")
 public class LivroController {
@@ -22,5 +24,10 @@ public class LivroController {
     public ResponseEntity<Livro> criar(@RequestBody @Valid LivroRequestDTO dados) {
         Livro livroSalvo = livroService.cadastrarLivro(dados);
         return ResponseEntity.status(HttpStatus.CREATED).body(livroSalvo);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Livro>> listar() {
+        return ResponseEntity.ok(livroService.listarLivros());
     }
 }

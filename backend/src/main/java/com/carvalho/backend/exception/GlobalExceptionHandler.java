@@ -70,4 +70,20 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(status).body(erro);
     }
+
+    @ExceptionHandler(RegraNegocioException.class)
+    public ResponseEntity<ErroResponseDTO> handleRegraNegocio(
+            RegraNegocioException ex, HttpServletRequest request) {
+
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+        ErroResponseDTO erro = new ErroResponseDTO(
+                Instant.now(),
+                status.value(),
+                "Violação de Regra de Negócio",
+                ex.getMessage(),
+                request.getRequestURI(),
+                null
+        );
+        return ResponseEntity.status(status).body(erro);
+    }
 }

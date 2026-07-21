@@ -33,10 +33,15 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/user/**", "/api/livros/**","/api/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.POST,"/api/user","/api/user/**","/api/auth/login").permitAll()
+                        .requestMatchers("/error").permitAll()
 
                         .requestMatchers(HttpMethod.POST, "/api/livros").hasRole("BIBLIOTECARIO")
-                        .requestMatchers(HttpMethod.GET, "/api/livros").hasAnyRole("LEITOR", "BIBLIOTECARIO")
+                        .requestMatchers(HttpMethod.GET, "/api/livros", "/api/livros/**").hasAnyRole("LEITOR", "BIBLIOTECARIO")
+
+                        .requestMatchers(HttpMethod.GET, "/api/user", "/api/user/**").hasRole("BIBLIOTECARIO")
+
+                        .requestMatchers("/api/emprestimos", "/api/emprestimos/**").hasRole("BIBLIOTECARIO")
 
                         .anyRequest().authenticated()
                 )
