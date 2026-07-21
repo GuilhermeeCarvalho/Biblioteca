@@ -25,7 +25,7 @@ public class Livro {
     @Column(nullable = false, unique = true, length = 13)
     private String isbn;
 
-    @Column(name = "ano_publicacao")
+    @Column(nullable = false)
     private Integer anoPublicacao;
 
     @Column(nullable = false)
