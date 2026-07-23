@@ -1,6 +1,8 @@
 package com.carvalho.backend.controller;
 
+import com.carvalho.backend.dto.EstoqueRequestDTO;
 import com.carvalho.backend.dto.LivroRequestDTO;
+import com.carvalho.backend.dto.ReduzEstoqueRequestDTO;
 import com.carvalho.backend.model.Livro;
 import com.carvalho.backend.service.LivroService;
 import jakarta.validation.Valid;
@@ -29,5 +31,17 @@ public class LivroController {
     @GetMapping
     public ResponseEntity<List<Livro>> listar() {
         return ResponseEntity.ok(livroService.listarLivros());
+    }
+
+    @PutMapping("/{id}/estoque")
+    public ResponseEntity<Livro> atualizaEstoque(@PathVariable Long id, @RequestBody @Valid EstoqueRequestDTO dto) {
+        Livro livroAtualizado = livroService.atualizarEstoque(id, dto);
+        return ResponseEntity.ok(livroAtualizado);
+    }
+
+    @PutMapping("/{id}/reduz-estoque")
+    public ResponseEntity<Livro> reduzEstoque(@PathVariable Long id, @RequestBody @Valid ReduzEstoqueRequestDTO dto) {
+        Livro livroAtualizado = livroService.reduzirEstoque(id, dto);
+        return ResponseEntity.ok(livroAtualizado);
     }
 }

@@ -3,6 +3,9 @@ package com.carvalho.backend.service;
 import com.carvalho.backend.dto.LivroRequestDTO;
 import com.carvalho.backend.model.Livro;
 import com.carvalho.backend.repository.LivroRepository;
+import com.carvalho.backend.dto.EstoqueRequestDTO;
+import com.carvalho.backend.dto.ReduzEstoqueRequestDTO;
+import com.carvalho.backend.exception.RegraNegocioException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.carvalho.backend.exception.EntidadeDuplicadaException;
@@ -37,4 +40,26 @@ public class LivroService {
         return livroRepository.findAll();
     }
 
+    @Transactional
+    public Livro atualizarEstoque(Long id, EstoqueRequestDTO dto) {
+        Livro livro = livroRepository.findById(id)
+                .orElseThrow(() -> new RegraNegocioException("Livro não encontrado com o ID"));
+
+        Integer novoEstoque = livro.getQuantidadeExemplares()+ dto.quantidade();
+        livro.setQuantidadeExemplares(novoEstoque);
+        return livroRepository.save(livro);
+    }
+
+    @Transactional
+    public Livro reduzirEstoque(Long id, ReduzEstoqueRequestDTO dto) {
+        Livro livro = livroRepository.findById(id)
+                .orElseThrow(() -> new RegraNegocioException("Livro não encontrado com o ID"));
+
+        Integer novoEstoque = livro.getQuantidadeExemplares() - dto.quantidade();
+        if (novoEstoque < 0) {
+            throw new RegraNegocioException("Não é possível reduzir o estoque abaixo de zero");
+        }
+        livro.setQuantidadeExemplares(novoEstoque);
+        return livroRepository.save(livro);
+    }
 }

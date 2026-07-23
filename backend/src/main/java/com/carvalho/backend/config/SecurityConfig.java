@@ -38,10 +38,11 @@ public class SecurityConfig {
 
                         .requestMatchers(HttpMethod.POST, "/api/livros").hasRole("BIBLIOTECARIO")
                         .requestMatchers(HttpMethod.GET, "/api/livros", "/api/livros/**").hasAnyRole("LEITOR", "BIBLIOTECARIO")
+                        .requestMatchers(HttpMethod.PUT, "/api/livros/**").hasRole("BIBLIOTECARIO")
 
                         .requestMatchers(HttpMethod.GET, "/api/user", "/api/user/**").hasRole("BIBLIOTECARIO")
 
-                        .requestMatchers("/api/emprestimos", "/api/emprestimos/**").hasRole("BIBLIOTECARIO")
+                        .requestMatchers("/api/emprestimos", "/api/emprestimos/**").hasAnyRole("BIBLIOTECARIO","LEITOR")
 
                         .anyRequest().authenticated()
                 )
