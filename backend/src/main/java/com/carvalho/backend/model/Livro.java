@@ -22,6 +22,10 @@ public class Livro {
     @Column(nullable = false, length = 100)
     private String autor;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 100)
+    private GeneroLivro genero;
+
     @Column(nullable = false, unique = true, length = 13)
     private String isbn;
 

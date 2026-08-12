@@ -30,6 +30,7 @@ public class LivroService {
         novoLivro.setTitulo(dto.titulo());
         novoLivro.setAutor(dto.autor());
         novoLivro.setIsbn(dto.isbn());
+        novoLivro.setGenero(dto.genero());
         novoLivro.setAnoPublicacao(dto.anoPublicacao());
         novoLivro.setQuantidadeExemplares(dto.quantidadeExemplares());
 
