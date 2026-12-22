@@ -12,4 +12,5 @@ import java.util.List;
 public interface EmprestimoRepository extends JpaRepository<Emprestimo, Long> {
     boolean existsByUsuarioAndLivroAndStatus(User usuario, Livro livro, StatusEmprestimo status);
     List<Emprestimo> findByStatus(StatusEmprestimo status);
+    List<Emprestimo> findByUsuario_EmailAndStatus(String email, StatusEmprestimo status);
 }

@@ -69,6 +69,22 @@ public class EmprestimoService {
     }
 
     @Transactional
+    public EmprestimoResponseDTO realizarEmprestimoReservado(User usuario, Livro livro) {
+        if (emprestimoRepository.existsByUsuarioAndLivroAndStatus(usuario, livro, StatusEmprestimo.ATIVO)) {
+            throw new RegraNegocioException("Usuário já possui um empréstimo ativo deste livro.");
+        }
+        Emprestimo emprestimo = new Emprestimo();
+        emprestimo.setUsuario(usuario);
+        emprestimo.setLivro(livro);
+        emprestimo.setDataEmprestimo(LocalDate.now());
+        emprestimo.setDataDevolucaoPrevista(LocalDate.now().plusDays(14));
+        emprestimo.setStatus(StatusEmprestimo.ATIVO);
+        emprestimo = emprestimoRepository.save(emprestimo);
+        return new EmprestimoResponseDTO(emprestimo.getId(), livro.getTitulo(), usuario.getNome(),
+                emprestimo.getDataEmprestimo(), emprestimo.getDataDevolucaoPrevista(), emprestimo.getStatus().name());
+    }
+
+    @Transactional
     public EmprestimoResponseDTO devolverLivro(Long idEmprestimo) {
         Emprestimo emprestimo = emprestimoRepository.findById(idEmprestimo)
                 .orElseThrow(() -> new RegraNegocioException("Empréstimo não encontrado."));
@@ -107,5 +123,46 @@ public class EmprestimoService {
                         emprestimo.getStatus().name()
                 ))
                 .collect(Collectors.toList());
+    }
+
+    public List<EmprestimoResponseDTO> listarEmprestimosDoUsuario(String email) {
+        return emprestimoRepository.findByUsuario_EmailAndStatus(email, StatusEmprestimo.ATIVO).stream()
+                .map(emprestimo -> new EmprestimoResponseDTO(
+                        emprestimo.getId(),
+                        emprestimo.getLivro().getTitulo(),
+                        emprestimo.getUsuario().getNome(),
+                        emprestimo.getDataEmprestimo(),
+                        emprestimo.getDataDevolucaoPrevista(),
+                        emprestimo.getStatus().name()
+                ))
+                .collect(Collectors.toList());
+    }
+
+    @Transactional
+    public EmprestimoResponseDTO renovarEmprestimo(Long idEmprestimo, String emailUsuario) {
+        Emprestimo emprestimo = emprestimoRepository.findById(idEmprestimo)
+                .orElseThrow(() -> new RegraNegocioException("Empréstimo não encontrado."));
+
+        if (!emprestimo.getUsuario().getEmail().equalsIgnoreCase(emailUsuario)) {
+            throw new RegraNegocioException("Você só pode renovar seus próprios empréstimos.");
+        }
+        if (emprestimo.getStatus() != StatusEmprestimo.ATIVO) {
+            throw new RegraNegocioException("Somente empréstimos ativos podem ser renovados.");
+        }
+        if (emprestimo.getDataDevolucaoPrevista().isBefore(LocalDate.now())) {
+            throw new RegraNegocioException("Empréstimos vencidos não podem ser renovados.");
+        }
+
+        emprestimo.setDataDevolucaoPrevista(emprestimo.getDataDevolucaoPrevista().plusDays(14));
+        emprestimo = emprestimoRepository.save(emprestimo);
+
+        return new EmprestimoResponseDTO(
+                emprestimo.getId(),
+                emprestimo.getLivro().getTitulo(),
+                emprestimo.getUsuario().getNome(),
+                emprestimo.getDataEmprestimo(),
+                emprestimo.getDataDevolucaoPrevista(),
+                emprestimo.getStatus().name()
+        );
     }
 }

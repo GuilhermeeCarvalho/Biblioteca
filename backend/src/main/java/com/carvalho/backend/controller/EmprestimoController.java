@@ -6,6 +6,7 @@ import com.carvalho.backend.service.EmprestimoService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -34,5 +35,15 @@ public class EmprestimoController {
     @GetMapping
     public ResponseEntity<List<EmprestimoResponseDTO>> listar() {
         return ResponseEntity.ok(emprestimoService.listarEmprestimos());
+    }
+
+    @GetMapping("/meus")
+    public ResponseEntity<List<EmprestimoResponseDTO>> listarMeus(Authentication authentication) {
+        return ResponseEntity.ok(emprestimoService.listarEmprestimosDoUsuario(authentication.getName()));
+    }
+
+    @PutMapping("/{id}/renovar")
+    public ResponseEntity<EmprestimoResponseDTO> renovar(@PathVariable Long id, Authentication authentication) {
+        return ResponseEntity.ok(emprestimoService.renovarEmprestimo(id, authentication.getName()));
     }
 }

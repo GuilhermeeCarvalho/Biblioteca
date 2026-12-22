@@ -25,7 +25,7 @@ public class User  implements UserDetails {
     private String nome;
 
     @Column(nullable = false, length = 11)
-    private String Telefone;
+    private String telefone;
 
     @Column(nullable = false, length = 150, unique = true)
     private String email;
