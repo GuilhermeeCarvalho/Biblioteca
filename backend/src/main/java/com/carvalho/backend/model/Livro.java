@@ -34,4 +34,19 @@ public class Livro {
 
     @Column(nullable = false)
     private Integer quantidadeExemplares;
+
+    @Column(columnDefinition = "TEXT")
+    private String sinopse;
+
+    @Column(length = 150)
+    private String editora;
+
+    @Column(length = 80)
+    private String idioma;
+
+    @Column(columnDefinition = "TEXT")
+    private String imagemCapa;
+
+    @Column(columnDefinition = "TEXT")
+    private String imagemVerso;
 }

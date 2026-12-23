@@ -33,8 +33,34 @@ public class LivroService {
         novoLivro.setGenero(dto.genero());
         novoLivro.setAnoPublicacao(dto.anoPublicacao());
         novoLivro.setQuantidadeExemplares(dto.quantidadeExemplares());
+        aplicarDados(dto, novoLivro);
 
         return livroRepository.save(novoLivro);
+    }
+
+    @Transactional
+    public Livro editarLivro(Long id, LivroRequestDTO dto) {
+        Livro livro = livroRepository.findById(id)
+                .orElseThrow(() -> new RegraNegocioException("Livro não encontrado."));
+        if (livroRepository.existsByIsbnAndIdNot(dto.isbn(), id)) {
+            throw new EntidadeDuplicadaException("Já existe um livro cadastrado com o ISBN " + dto.isbn());
+        }
+        livro.setTitulo(dto.titulo());
+        livro.setAutor(dto.autor());
+        livro.setIsbn(dto.isbn());
+        livro.setGenero(dto.genero());
+        livro.setAnoPublicacao(dto.anoPublicacao());
+        livro.setQuantidadeExemplares(dto.quantidadeExemplares());
+        aplicarDados(dto, livro);
+        return livroRepository.save(livro);
+    }
+
+    private void aplicarDados(LivroRequestDTO dto, Livro livro) {
+        livro.setSinopse(dto.sinopse());
+        livro.setEditora(dto.editora());
+        livro.setIdioma(dto.idioma());
+        livro.setImagemCapa(dto.imagemCapa());
+        livro.setImagemVerso(dto.imagemVerso());
     }
 
     public List<Livro> listarLivros() {

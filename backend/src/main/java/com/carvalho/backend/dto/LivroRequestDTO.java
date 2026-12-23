@@ -4,6 +4,7 @@ import com.carvalho.backend.model.GeneroLivro;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Min;
 
 public record LivroRequestDTO(
         @NotBlank(message = "O título é obrigatório")
@@ -23,5 +24,23 @@ public record LivroRequestDTO(
         Integer anoPublicacao,
 
         @NotNull(message = "A quantidade de exemplares é obrigatória")
-        Integer quantidadeExemplares
+        @Min(value = 0, message = "A quantidade não pode ser negativa")
+        Integer quantidadeExemplares,
+
+        @NotBlank(message = "A sinopse é obrigatória")
+        String sinopse,
+
+        @NotBlank(message = "A editora é obrigatória")
+        @Size(max = 150, message = "A editora deve ter no máximo 150 caracteres")
+        String editora,
+
+        @NotBlank(message = "O idioma é obrigatório")
+        @Size(max = 80, message = "O idioma deve ter no máximo 80 caracteres")
+        String idioma,
+
+        @NotBlank(message = "A imagem da capa é obrigatória")
+        String imagemCapa,
+
+        @NotBlank(message = "A imagem do verso é obrigatória")
+        String imagemVerso
 ) {}

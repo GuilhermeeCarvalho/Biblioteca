@@ -33,6 +33,11 @@ public class LivroController {
         return ResponseEntity.ok(livroService.listarLivros());
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Livro> editar(@PathVariable Long id, @RequestBody @Valid LivroRequestDTO dados) {
+        return ResponseEntity.ok(livroService.editarLivro(id, dados));
+    }
+
     @PutMapping("/{id}/estoque")
     public ResponseEntity<Livro> atualizaEstoque(@PathVariable Long id, @RequestBody @Valid EstoqueRequestDTO dto) {
         Livro livroAtualizado = livroService.atualizarEstoque(id, dto);
