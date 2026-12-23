@@ -112,6 +112,7 @@ function App() {
   const [reservations, setReservations] = useState<Reservation[]>([]);
   const [loading, setLoading] = useState(false);
   const [query, setQuery] = useState("");
+  const [selectedGenre, setSelectedGenre] = useState("");
   const [modal, setModal] = useState<"book" | "user" | "loan" | null>(null);
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const [editingBook, setEditingBook] = useState<Book | null>(null);
@@ -154,11 +155,10 @@ function App() {
   const filteredBooks = useMemo(
     () =>
       books.filter((book) =>
-        `${book.titulo} ${book.autor} ${book.isbn}`
-          .toLowerCase()
-          .includes(query.toLowerCase()),
+        `${book.titulo} ${book.autor} ${book.isbn}`.toLowerCase().includes(query.toLowerCase()) &&
+        (!selectedGenre || book.genero === selectedGenre),
       ),
-    [books, query],
+    [books, query, selectedGenre],
   );
   const pageTitle: Record<View, string> = {
     dashboard: "Visão geral",
@@ -215,10 +215,8 @@ function App() {
     return (
       <div className="login-screen">
         <div className="login-card">
-          <div className="brand-mark">
-            <BookOpenText size={25} />
-          </div>
-          <span className="eyebrow">BIBLIOTECA · GESTÃO</span>
+          <img className="login-logo" src="/logo-read-books.webp" alt="Read Books Library" />
+          <span className="eyebrow">READ BOOKS · BIBLIOTECA</span>
           <h1>Entre na sua biblioteca</h1>
           <p>Acesse o catálogo e acompanhe os empréstimos.</p>
           <form onSubmit={signIn}>
@@ -255,7 +253,7 @@ function App() {
                 </button>
               </div>
             </label>
-            <button className="primary full" disabled={authLoading}>
+            <button className="primary" disabled={authLoading}>
               {authLoading ? "Entrando…" : "Entrar"} <span>→</span>
             </button>
           </form>
@@ -272,12 +270,10 @@ function App() {
     <div className="app-shell">
       <aside className={`sidebar ${isMobileMenuOpen ? "sidebar-open" : ""}`}>
         <div className="brand">
-          <div className="brand-mark">
-            <BookOpenText size={23} />
-          </div>
+          <img className="sidebar-logo" src="/logo-read-books.webp" alt="Read Books Library" />
           <div>
-            <strong>Estante</strong>
-            <small>Biblioteca</small>
+            <strong>Read Books</strong>
+            <small>Library</small>
           </div>
           <button
             className="icon-btn mobile-close"
@@ -505,13 +501,22 @@ function App() {
                   <h2>Explore o acervo</h2>
                   <p>{books.length} títulos para descobrir</p>
                 </div>
-                <div className="search-box">
-                  <Search size={17} />
-                  <input
-                    placeholder="Buscar por título, autor ou ISBN"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                  />
+                <div className="catalog-filters">
+                  <label className="genre-filter">
+                    <span>Gênero</span>
+                    <select value={selectedGenre} onChange={(event) => setSelectedGenre(event.target.value)}>
+                      <option value="">Todos os gêneros</option>
+                      {genres.map((genre) => <option value={genre} key={genre}>{genreName[genre]}</option>)}
+                    </select>
+                  </label>
+                  <div className="search-box">
+                    <Search size={17} />
+                    <input
+                      placeholder="Buscar por título, autor ou ISBN"
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                    />
+                  </div>
                 </div>
               </div>
               <BookGallery

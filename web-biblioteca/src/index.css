@@ -3,18 +3,71 @@
 
 :root {
   font-family: "DM Sans", sans-serif;
-  color: #242c27;
-  background: #f6f7f5;
+  color: #392719;
+  background: #f6f0e6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   font-optical-sizing: auto;
   font-weight: 400;
-  --ink: #242c27;
-  --muted: #838b84;
-  --green: #396a51;
-  --line: #e9ece8;
+  --ink: #392719;
+  --muted: #897967;
+  --green: #86512f;
+  --line: #e8dccb;
   --serif: "Manrope", sans-serif;
 }
+.app-shell { background: #f6f0e6; }
+.sidebar { background: #fbf8f1; border-color: #e5d6c2; }
+.brand { border-color: #eadfce; }
+.sidebar-logo { width: 56px; height: 56px; object-fit: contain; flex: none; }
+.brand strong { color: #492817; }
+.brand small { color: #9a7453; letter-spacing: .6px; text-transform: uppercase; }
+.nav-caption { color: #a18466; }
+.nav-item { color: #765b43; }
+.nav-item:hover { background: #f3eadc; color: #4c2c19; }
+.nav-item.active { background: #ead8c0; color: #583019; }
+.nav-item em { background: #f8f1e7; }
+.help-card { border-color: #e8d8c4; background: #f6eee2; }
+.help-icon { color: #81502f; background: #ead8c0; }
+.logout { border-color: #e8dccb; }
+.main-shell { background: #f6f0e6; }
+.topbar { background: #fbf8f1; border-color: #e5d6c2; }
+.breadcrumb strong,.profile strong { color: #482b1b; }
+.avatar { color: #704426; background: #ead8c0; }
+.page-heading h1,.panel-heading h2,.toolbar h2,.modal-heading h2 { color: #3b2518; }
+.eyebrow { color: #9b6f48; }
+.panel,.modal-card,.book-detail { background: #fffdf9; border-color: #e8dccb; }
+.stat-card { background: #fffdf9; border-color: #e8dccb; }
+.primary { background: #6b3d24; border-color: #6b3d24; }
+.primary:hover { background: #512d1b; }
+.secondary { color: #704426; border-color: #dfceb8; background: #fffdf9; }
+.secondary:hover { background: #f7edde; }
+.nav-item.active svg,.text-link,.row-action { color: #87522e; }
+.login-screen { background: radial-gradient(ellipse at 50% 18%, #ead9c1 0, transparent 55%), #f6f0e6; }
+.login-card { background: #fffdf9; border-color: #e6d7c3; }
+.login-logo { display: block; width: 175px; height: 175px; object-fit: contain; margin: 0 auto 20px; }
+.login-card .eyebrow { display: block; text-align: center; }
+.login-card h1,.login-card>p { text-align: center; }
+.login-card .login-hint { text-align: left; }
+.login-card input:focus,.form-grid input:focus,.form-grid select:focus,.book-form textarea:focus { border-color: #a8774c; box-shadow: 0 0 0 2px #f1e5d5; }
+.genre-filter,.search-box { border-color: #e3d6c5; background: #fffdf9; }
+.genre-filter select,.search-box input { color: #4b3322; }
+.gallery-cover { background: #efe5d6; }
+.cover-placeholder { color: #673d24; background: linear-gradient(145deg,#eee0ca,#f8f1e6); }
+.cover-availability { color: #704426; }
+.status-pill { color: #704426; background: #f2e8d9; }
+.status-pill span { background: #ad7b4b; }
+.in-stock { color: #704426; background: #f2e8d9; }
+.table-book-icon { color: #81502f; background: #f1e7d9; }
+.book-cover { background: #efe5d6; }
+.book-card { border-color: #eadfce; }
+.book-card-info small { color: #87522e; }
+.gallery-book:focus-visible { outline-color: #99643d; }
+.detail-author,.gallery-author { color: #876c52; }
+.detail-synopsis { color: #584635; }
+.book-metadata dt { color: #98836c; }
+.book-metadata dd { color: #493322; }
+.password-toggle { color: #87522e; }
+.password-toggle:hover { background: #f1e5d5; color: #5e351f; }
 * {
   box-sizing: border-box;
 }
@@ -444,6 +497,30 @@ button:disabled {
 .search-box input::placeholder {
   color: #a2a8a2;
 }
+.catalog-filters {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.genre-filter {
+  height: 33px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 9px;
+  border: 1px solid #e7eae6;
+  border-radius: 6px;
+  color: #8d958d;
+  font-size: 10px;
+}
+.genre-filter select {
+  max-width: 145px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #475149;
+  font-size: 10px;
+}
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -865,6 +942,14 @@ td strong {
   }
   .search-box {
     width: 145px;
+  }
+  .catalog-filters {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .catalog-filters .search-box {
+    flex: 1;
+    min-width: 180px;
   }
   .toolbar h2 {
     font-size: 11px;
